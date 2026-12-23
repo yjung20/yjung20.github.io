@@ -3,7 +3,7 @@
   const fine = matchMedia('(hover:hover) and (pointer:fine)');
   const small = matchMedia('(max-width:700px) and (orientation:portrait)');
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
-  const TARGETS = '.disciplines a, header > a, .logo, .pause-side, #panel a, .about article a, .legal article a, footer a, .back, nav button, #menu, .res-copy, .res-git';
+  const TARGETS = '.disciplines a, header > a, .logo, .pause-side, #panel a, .about article a, .info a, .legal article a, footer a, .back, nav button, #menu, .res-copy, .res-git';
   const REST = 10;
   const LABEL_DELAY = 300, LABEL_REVEAL = 350, LABEL_H = 29, LABEL_GAP = 8;
   const LABEL = { it: 'Scopri progetto', en: 'View project' }[document.documentElement.lang] || 'Scopri progetto';
@@ -90,7 +90,7 @@
   // Ink bleed (variante D) progressivo.
   // Il quadratino tocca la scritta, si dissolve nel punto di ingresso e da lì
   // l'inchiostro si espande lettera per lettera verso le estremità.
-  const INK = '.disciplines a, header > a, .about article a, .legal article a:not(.back), footer a, .back, .res-git';
+  const INK = '.disciplines a, header > a, .about article a, .info a, .legal article a:not(.back), footer a, .back, .res-git';
   const LEVELS = 16;          // gradini di intensità condivisi tra tutte le lettere
   // Valori definitivi dell'effetto.
   // absorb: ms in cui la goccia si allunga fino alla scritta · dissolve: ms in cui si scioglie dopo il contatto
