@@ -3,7 +3,7 @@
    fa un secondo giro, poi la tendina sale e taglia via schermo e nome insieme (come EDDY, senza immagini). */
 .preloader{display:none;position:fixed;inset:0;z-index:50;pointer-events:none}
 html.pl .preloader{display:block}
-.preloader__bg{position:absolute;inset:0;background:#e6e6e6}
+.preloader__bg{position:absolute;inset:0;background:#fff}
 .preloader__stage{position:absolute;inset:0;display:grid;place-items:center}
 .preloader__stage>*{grid-area:1/1}
 .pl-logo{overflow:hidden;padding:12px;filter:url(#pl-ink-s)}

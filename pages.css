@@ -53,7 +53,7 @@
 /* Dettaglio aperto sopra la home: home → bianco 100% → ombra scura → contenuto */
 .project-overlay {
   --overlay-white: rgb(255 255 255);
-  --overlay-shade: rgb(0 0 0 / .1);
+  --overlay-shade: transparent;
   position: fixed;
   inset: 0;
   z-index: 5;
@@ -92,10 +92,10 @@ body:is([data-view="project"],[data-view="legal"],[data-view="about"],[data-view
 }
 
 /* About: stesso fondo del dettaglio, bianco al 100% con velo nero al 10% (#e6e6e6) */
-body[data-view="about"]{background:#e6e6e6}
+body[data-view="about"]{background:#fff}
 
 /* Pagine legali (Privacy, Impressum): stesso fondo di About e dettaglio, testo in colonna scorrevole */
-body[data-view="legal"]{background:#e6e6e6}
+body[data-view="legal"]{background:#fff}
 .legal{inset:0;overflow:auto;cursor:default;user-select:auto;touch-action:auto;outline:0;-webkit-mask-image:linear-gradient(transparent,#000 12vh,#000 86vh,transparent);mask-image:linear-gradient(transparent,#000 12vh,#000 86vh,transparent)}
 .legal article{width:min(560px,90vw);margin:0 1.59vw 0 auto;padding:16vh 0 18vh;color:#777;line-height:1.35}
 .legal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 .3em}
@@ -112,7 +112,7 @@ footer a[aria-current]{color:#010101}
 @media(max-width:700px) and (orientation:portrait){.legal article{padding:12vh 0 12vh}}
 
 /* Resources: lista a indice con anteprima e "Copia prompt" */
-body[data-view="resources"]{background:#e6e6e6}
+body[data-view="resources"]{background:#fff}
 /* Fascia alta: "resources" enorme, tagliato dalla fascia, grigio chiarissimo, scorre all'infinito con ink bleed */
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* La frase introduttiva usa la stessa griglia delle righe e parte dalla 4ª colonna (descrizioni),
