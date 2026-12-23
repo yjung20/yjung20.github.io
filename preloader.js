@@ -47,9 +47,11 @@
 
   const logo = pre.querySelector('.pl-logo > div');
   let t = 80;
-  rise(logo, t);
+  // The mask has 12px of padding, so the logo travels further than the letters and is hidden once it is out.
+  logo.animate([{ transform: 'translateY(190%)' }, IN], { duration: P.rise, delay: t, easing: EASE.out, fill: 'forwards' });
   t += P.rise + P.logoHold;
-  leave(logo, t);
+  logo.animate([IN, { transform: 'translateY(-190%)' }], { duration: P.exit, delay: t, easing: EASE.in, fill: 'forwards' })
+    .finished.then(() => { logo.parentNode.style.visibility = 'hidden'; }, () => {});
   t += P.exit * .7;
   names.forEach((chars, i) => {
     chars.forEach((ch, n) => rise(ch, t + n * P.stagger));
