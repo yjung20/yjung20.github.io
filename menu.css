@@ -1,0 +1,56 @@
+/* Menu bar: logo, About me, Menu. The menu lists every project in one column. */
+header{left:1.59vw;right:1.59vw;top:0;height:64px;align-items:center;justify-content:flex-start}
+.logo{display:block;padding:12px 0;line-height:0;color:#111}
+.logo svg{display:block;width:82px;height:17px}
+.bar-link{margin-left:auto;padding:12px 0;margin-right:74px;color:#111;text-decoration:none}
+#menu,.m-close{position:fixed;z-index:4;top:10px;right:1.59vw;display:block;min-width:44px;height:44px;padding:0;border:0;background:none;color:#111;font:inherit;font-size:16px;letter-spacing:-.01em;text-align:right;cursor:pointer}
+body:is([data-view="project"],[data-view="legal"],[data-view="about"]) #menu{display:none}
+:is(.logo,.bar-link,#menu,.m-close,#panel a):focus-visible{outline:2px solid #111;outline-offset:3px}
+
+#panel:not([hidden]){position:fixed;inset:0;z-index:10;display:grid;grid-template:64px minmax(0,1fr) auto/minmax(0,34fr) minmax(0,64fr);column-gap:2vw;padding:0 1.59vw 2vh;background:#fff;color:#111;font-size:16px;line-height:1.35;overflow:hidden auto;overscroll-behavior:contain}
+#panel a{color:#111;text-decoration:none}
+#panel>.logo{grid-area:1/1;align-self:center;justify-self:start}
+.m-close{position:absolute;z-index:1}
+.m-list{--size:clamp(40px,min(6.1vw,9.1vh),120px);position:static;grid-area:2/2/4/3;align-self:end;display:block;transform:none}
+.m-list ul{margin:0;padding:0;list-style:none}
+#panel .m-item{position:relative;display:flex;align-items:flex-start;width:max-content;max-width:100%;padding:.02em 0;font-size:var(--size);line-height:.94;letter-spacing:-.055em;transition:color 200ms ease}
+.m-item span{transition:transform 320ms cubic-bezier(.22,1,.36,1)}
+.m-item sup{margin:.32em 0 0 .7em;font-size:13px;line-height:1;letter-spacing:-.01em;color:#5c5c5c;white-space:nowrap;transition:transform 320ms cubic-bezier(.22,1,.36,1)}
+.m-item svg{position:absolute;left:0;top:.17em;width:.56em;height:.56em;opacity:0;transform:translateX(-.2em);transition:opacity 160ms ease,transform 320ms cubic-bezier(.22,1,.36,1)}
+#panel .m-about{margin-top:.32em}
+.m-view{grid-area:2/1;align-self:start;position:relative;width:min(100%,26vw);aspect-ratio:4/3;margin-top:8px;overflow:hidden}
+.m-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.m-info{grid-area:3/1;align-self:end}
+.m-info p{margin:0;color:#5c5c5c}
+.m-info p+p{margin-top:.9em}
+.m-info a{display:table}
+.m-info a:hover{text-decoration:underline;text-underline-offset:.2em}
+@media(hover:hover) and (pointer:fine){
+ .bar-link:hover,#menu:hover,.m-close:hover{text-decoration:underline;text-underline-offset:.25em}
+ #panel .m-list:has(.m-item:hover) .m-item:not(:hover){color:#b4b4b4}
+ .m-list:has(.m-item:hover) .m-item:not(:hover) sup{color:#b4b4b4}
+ .m-item:hover :is(span,sup){transform:translateX(calc(var(--size)*.7))}
+ .m-item:hover svg{opacity:1;transform:none}
+}
+#panel .m-item:focus-visible :is(span,sup){transform:translateX(calc(var(--size)*.7))}
+#panel .m-item:focus-visible svg{opacity:1;transform:none}
+@media(max-width:700px) and (orientation:portrait){
+ header{display:flex;left:4.5%;right:4.5%}
+ .bar-link{display:none}
+ #menu,.m-close{right:4.5%}
+ #panel:not([hidden]){display:flex;flex-direction:column;padding:0 4.5% calc(22px + env(safe-area-inset-bottom))}
+ #panel>.logo{flex:none;padding:12px 0!important;align-self:flex-start;margin:11px 0 12px}
+ .m-view{display:none}
+ .m-list{--size:min(10vw,7.4vh);align-self:auto;margin-top:5vh}
+ #panel .m-item{padding:.045em 0}
+ .m-item span{white-space:nowrap}
+ .m-item sup{margin:.28em 0 0 .45em;font-size:11px}
+ .m-info{align-self:auto;margin-top:auto;padding-top:5vh}
+ .m-info a{padding:4px 0}
+ .m-info p+p{margin-top:.4em}
+}
+@media(max-height:490px) and (orientation:landscape){
+ header{height:52px}#menu,.m-close{top:4px}
+ .m-view{display:none}.m-list{--size:36px}
+}
+@media(prefers-reduced-motion:reduce){.m-item *{transition:none!important}}

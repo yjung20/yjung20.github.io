@@ -1,0 +1,8 @@
+/* Text reveal, artwork tilt, sliding dot (see motion.js) */
+.reveal-line{display:inline-block;white-space:nowrap}
+.project-overlay .description .reveal-text,.description .reveal-text{margin:0}
+.details{overflow-clip-margin:24px}
+.nav-dot{display:none;position:absolute;left:0;top:0;width:8px;height:8px;border-radius:50%;background:#111;pointer-events:none;transition:transform 250ms cubic-bezier(.22,1,.36,1)}
+nav.sliding .nav-dot{display:block}
+nav.sliding button[aria-current="true"]::after{width:4px;height:8px;background:#dadada}
+@media(max-width:700px) and (orientation:portrait){nav.sliding button[aria-current="true"]::after{width:8px;height:4px}}

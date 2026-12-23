@@ -1,0 +1,132 @@
+/* Full project page (see works.js) */
+.scroll{position:absolute;inset:0;z-index:1;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b0b0b0 transparent;outline:0;cursor:default;user-select:auto}
+/* Left: the pieces, one after another. Right: text and close button, always in view. */
+.project-overlay .details{position:relative;inset:auto;margin:0 var(--detail-side);height:auto;overflow:visible;grid-template-columns:minmax(0,1fr) var(--description-width);grid-template-rows:auto;gap:3.4vw}
+.project-overlay .flow{grid-area:1/1;min-width:0;padding-top:var(--detail-top)}
+.project-overlay .pair{position:relative;display:block;height:var(--detail-height)}
+.project-overlay .pair #flat{width:auto;max-width:100%;height:100%;object-position:0 0;transform-origin:50% 50%}
+.project-overlay .description{grid-area:1/2;position:sticky;top:var(--detail-top);height:var(--detail-height);gap:0}
+.d-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.d-head h2{margin:0;color:#111;font-size:clamp(34px,3.5vw,66px);font-weight:700;line-height:.98;letter-spacing:-.05em;text-wrap:balance}
+.d-head .back{float:none;flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-5px -6px 0 0}
+.d-head .back::after{inset:0}
+.project-overlay .description>span{margin:.7em 0 1.5em}
+.project-overlay .description p+p{margin-top:1.2em}
+.pair .w-hero{position:absolute;left:0;top:0;height:100%;width:auto}
+.flying .w-hero{visibility:hidden}
+.works{display:grid;gap:40px;padding-top:40px}
+.w-row{display:flex;gap:12px;align-items:flex-start;width:min(100%,calc(var(--sum) * 88vh))}
+.w-end{margin-left:auto}
+.w-row figure{flex:calc(var(--r) * 100) 1 0;min-width:0;margin:0}
+.w-box{position:relative;overflow:hidden;aspect-ratio:var(--r);background:#d9d9d9}
+.w-box img,.w-box video{display:block;width:100%;height:100%;object-fit:cover}
+.w-row figcaption{margin:0;padding-top:8px;color:#505050}
+button.w-box{width:100%;padding:0;border:0;font:inherit;cursor:zoom-in}
+.w-zoom:focus-visible{outline:2px solid #111;outline-offset:3px}
+.w-mat{background:#16181a}
+.w-mat img{position:absolute;inset:14%;width:72%;height:72%}
+.w-turn{perspective:2600px;overflow:visible;background:none}
+.w-half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background:#fff}
+.w-half img{position:absolute;top:0;width:200%;max-width:none}
+.w-l{left:0}.w-l img{left:0}
+.w-turn>.w-r{left:50%}.w-r img{left:-100%}
+.w-leaf{position:absolute;z-index:2;left:50%;top:0;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d}
+.w-leaf .w-half{inset:0;width:100%;backface-visibility:hidden}
+.w-leaf .w-l{transform:rotateY(180deg)}
+.w-proto{container-type:inline-size;background:#16181a}
+.w-phone{position:absolute;left:50%;top:50%;height:88%;aspect-ratio:780/1688;translate:-50% -50%;overflow:hidden;border-radius:3.1cqw;background:#e4e5e6;outline:.55cqw solid #3a3f44}
+.w-screens{display:flex;width:600%;height:100%;transition:transform 620ms cubic-bezier(.32,.72,0,1)}
+.w-proto .w-screens img{width:16.6667%;height:100%;object-fit:cover}
+.w-tap,.w-tapback{position:absolute;padding:0;border:0;background:none;cursor:pointer}
+.w-tap,.w-press{left:5.1%;width:89.8%}
+.w-tapback{left:0;top:5%;width:22%;height:8%}
+.w-tapback[hidden]{display:none}
+.w-press{position:absolute;background:#8a8f94;opacity:0;pointer-events:none}
+.w-tap:focus-visible,.w-tapback:focus-visible{outline:2px solid #2b6cff;outline-offset:-1px}
+.w-kinetic{container-type:inline-size;transition:background-color 500ms ease}
+.k-card,.k-title,.k-small{position:absolute;left:0;top:0;transition:transform 900ms cubic-bezier(.76,0,.18,1),background-color 500ms ease,color 300ms ease}
+.k-card{width:18.75cqw;height:56.25cqw;transform-origin:0 0;overflow:hidden}
+.k-title{z-index:3;width:43.75cqw;height:17.25cqw;padding:1.3cqw 1.5cqw;font-size:7.2cqw;font-weight:700;line-height:.94;letter-spacing:-.05em;box-sizing:border-box;transition-delay:60ms}
+.k-small{z-index:3;padding:1.1cqw 1.5cqw;height:6.4cqw;font-size:3.4cqw;font-weight:700;line-height:1.1;letter-spacing:-.035em;white-space:nowrap;box-sizing:border-box;transition-delay:120ms}
+.k-mus{width:26.5cqw;font-size:2cqw;line-height:1.05;white-space:normal;transition-delay:180ms}
+.zoom{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#e6e6e6}
+.zoom-in{display:grid;place-items:center;width:100%;height:100%;padding:3vh 3vw;border:0;background:none;cursor:zoom-out;outline-offset:-4px}
+.zoom img{display:block;max-width:94vw;max-height:94vh}
+.w-flip img,.w-dots img{position:absolute;inset:0}
+.w-dots{container-type:size}
+.w-dot{position:absolute;z-index:3;left:0;top:0;width:4.1cqw;height:4.1cqw;border-radius:50%;background:#0c0c0c;transition:transform 900ms cubic-bezier(.22,1,.36,1)}
+.w-dot-s{width:.8cqw;height:.8cqw}
+.w-strips{display:flex}
+.w-strip{flex:1;height:max-content;will-change:transform}
+.w-strip img{height:auto;aspect-ratio:1/3}
+.w-letters{display:grid;grid-template-columns:repeat(4,1fr);align-content:center;justify-items:center;background:#231f20;padding:0 3%}
+.w-letter{position:relative;width:78%;aspect-ratio:1/1.62;margin:6% 0}
+.w-ring{position:absolute;left:0;top:50%;width:100%;aspect-ratio:1;border-radius:50%;transform:translateY(-50%);background:radial-gradient(circle closest-side,transparent 49.5%,currentColor 50.5%)}
+.w-stem{position:absolute;left:0;top:0;width:26%;height:72.2%;background:currentColor;transition:transform 600ms cubic-bezier(.22,1,.36,1)}
+.next{display:block;width:100%;margin:15vh 0 0;padding:0 0 9vh;border:0;background:none;color:#505050;font:inherit;text-align:left;letter-spacing:inherit;cursor:pointer}
+.next strong{display:block;color:#111;font-size:clamp(48px,7.6vw,150px);font-weight:700;line-height:1.05;letter-spacing:-.055em;margin-left:-.05em}
+.next:focus-visible,.pause-side:focus-visible,.tools button:focus-visible{outline:2px solid #111;outline-offset:3px}
+/* Pause sits under the label on wide screens */
+.pause-side{align-self:flex-start;margin:auto 0 0;padding:.6em 0;border:0;background:none;color:#111;font:inherit;letter-spacing:inherit;cursor:pointer}
+.pause-side:hover{text-decoration:underline;text-underline-offset:.2em}
+.pause[hidden]{display:none}
+/* Phones: close and pause stay in reach while scrolling */
+@media(min-width:701px),(orientation:landscape){.tools{display:none!important}}
+.tools{position:absolute;z-index:4;top:1.32vh;right:calc(1.59vw + 8px);display:flex;gap:6px;opacity:0;visibility:hidden;transition:opacity 180ms ease,visibility 0s 180ms}
+.scrolled .tools{opacity:1;visibility:visible;transition:opacity 180ms ease}
+.tools button{display:grid;place-items:center;height:44px;min-width:44px;padding:0 14px;border:0;border-radius:22px;background:#fff;color:#111;font:inherit;cursor:pointer}
+.tools .shut{padding:0}
+.tools img{width:36px;height:36px}
+.tools button:active{transform:scale(.97)}
+.project-overlay nav{transition:opacity 180ms ease,visibility 0s}
+/* The dots sit under the text column, clear of the work */
+.project-overlay nav{left:calc(100vw - 1.59vw - 96.82vw * .265 - (1.32vw - 8px) / 2);transform:none}
+@media(max-width:700px),(max-height:490px){.project-overlay nav{display:none}}
+.pause-icon::before{content:"";width:12px;height:14px;border:solid #111;border-width:0 4px}
+.pause-icon[data-state="Play"]::before{width:0;height:0;margin-left:3px;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #111}
+.pause-icon{padding:0!important}
+/* Low landscape screens: the text scrolls inside its own column */
+@media(max-height:490px) and (orientation:landscape){.project-overlay .description{overflow-y:auto}.d-head h2{font-size:26px}.pause-side{margin-top:1em}header .disciplines{display:flex}}
+/* Home: current project name, readable dots */
+.now{position:fixed;z-index:3;left:50%;bottom:calc(1.45vh + 36px);width:max-content;margin:0 0 0;transform:none;translate:-50% 0;color:#111;pointer-events:none}
+html.pl .now{opacity:0}
+nav button::after{background:#949494}
+.project-overlay nav button::after{background:#777}
+nav.sliding button[aria-current="true"]::after{background:#949494}
+header,footer{color:#6a6a6a}
+@media(max-width:700px) and (orientation:portrait){
+ .scroll{scrollbar-width:none}
+ .project-overlay .details{display:flex;flex-direction:column;gap:0;margin:0;padding:22px 4vw 0}
+ .project-overlay .flow,.project-overlay .description{display:contents}
+ .d-head{order:-3}
+ .d-head h2{font-size:40px;padding-top:4px}
+ .project-overlay .details .description>span{order:-2;margin:8px 0 18px}
+ .project-overlay .pair{display:block;height:auto;order:-1}
+ .project-overlay .pair #flat{width:100%;height:auto}
+ .pair .w-hero{width:100%;height:100%}
+ .project-overlay .details .description p{order:0;margin:18px 0 0;padding-right:4vw}
+ .project-overlay .details .description p+p{margin-top:1em}
+ .pause-side{display:none}
+ .works{order:2;gap:28px;padding-top:36px}
+ .next{order:3;padding:0 0 12vh}
+ .w-row{flex-wrap:wrap;gap:16px 8px;width:100%}
+ .w-end{margin-left:auto}
+.w-row figure{flex:0 0 100%}
+ .w-row .w-tall{flex-basis:calc(50% - 4px)}
+ .w-row .w-thin{flex-basis:calc((100% - 16px) / 3)}
+ .w-row .w-thin:first-child:nth-last-child(4),.w-row .w-thin:first-child:nth-last-child(4)~.w-thin{flex-basis:calc((100% - 24px) / 4)}
+ .w-lead .w-tall:first-child{flex-basis:100%}
+ .w-thin figcaption{white-space:nowrap}
+ .tools{top:12px;right:12px}
+ .w-end{margin-left:0}
+ .w-lead.w-end .w-tall:only-child{flex-basis:100%}
+ .now{left:4.5%;bottom:calc(18px + env(safe-area-inset-bottom));translate:none;font-size:16px}
+
+}
+@media(prefers-reduced-motion:reduce){.w-dot,.w-stem{transition:none}}
+.logo-play:focus-visible{outline:2px solid #111;outline-offset:3px}
+/* About: close button on its own line, moving logo in place of a picture */
+.about-detail .description .back{float:none;align-self:flex-start;margin:-10px 0 0 -11px}
+.logo-play{position:relative;display:block;padding:0;border:0;cursor:pointer;width:100%;height:100%;background:#111;overflow:hidden}
+.logo-play canvas{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:700px) and (orientation:portrait){.about-detail .description .back{order:-9;margin:0 0 0 -11px}.logo-play{height:auto;aspect-ratio:4/5}}
